@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --flood-ok: #22c55e;
+    --flood-warn: #f59e0b;
+    --flood-alert: #ef4444;
+  }
+
+  body {
+    @apply bg-surface-0 text-gray-100 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-0;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-3 rounded-full;
+  }
+}
+
+@layer components {
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider;
+  }
+
+  .status-ok {
+    @apply bg-green-500/15 text-green-400 ring-1 ring-green-500/30;
+  }
+  .status-warn {
+    @apply bg-amber-500/15 text-amber-400 ring-1 ring-amber-500/30;
+  }
+  .status-alert {
+    @apply bg-red-500/15 text-red-400 ring-1 ring-red-500/30 animate-pulse-slow;
+  }
+
+  .card {
+    @apply bg-surface-1 rounded-xl border border-surface-3/50 shadow-lg shadow-black/20;
+  }
+
+  .card-header {
+    @apply px-5 py-4 border-b border-surface-3/50;
+  }
+
+  .card-body {
+    @apply p-5;
+  }
+
+  /* Mapbox overrides */
+  .mapboxgl-popup-content {
+    @apply bg-surface-1 text-gray-100 rounded-lg border border-surface-3/50 shadow-xl !important;
+    padding: 0 !important;
+  }
+  .mapboxgl-popup-tip {
+    border-top-color: #111827 !important;
+  }
+  .mapboxgl-popup-close-button {
+    @apply text-gray-400 hover:text-white text-lg !important;
+    padding: 4px 8px !important;
+  }
+}
+
+@layer utilities {
+  .text-flood-status {
+    &[data-status="OK"] { @apply text-green-400; }
+    &[data-status="WARN"] { @apply text-amber-400; }
+    &[data-status="ALERT"] { @apply text-red-400; }
+  }
+
+  .glow-status {
+    &[data-status="ALERT"] {
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+  }
+}
